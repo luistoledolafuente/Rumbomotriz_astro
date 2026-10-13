@@ -1,96 +1,40 @@
 ---
 import Icon from "./Icon.astro";
-
 const A = import.meta.env.PUBLIC_ASSETS_URL || '';
 
-const services = [
-  {
-    icon: "tire",
-    image: `${A}/images/service-tires.webp`,
-    title: "Neumáticos OTR Mineros",
-    description: "Importación y distribución de neumáticos de alto tonelaje para minería a cielo abierto y subterránea.",
-    features: ["Resistencia a cortes y abrasión", "Compuestos de caucho reforzado", "Disponibilidad inmediata"],
-    cta: "Cotizar Neumáticos"
-  },
-  {
-    icon: "renew",
-    image: `${A}/images/service-retread.webp`,
-    title: "Rencauche Industrial",
-    description: "Proceso certificado que extiende la vida útil del neumático hasta en un 40% con rendimiento comparable al original.",
-    features: ["Ahorro de hasta 40%", "Garantía total de operación", "Economía circular"],
-    cta: "Consultar Servicio"
-  },
-  {
-    icon: "gear",
-    image: `${A}/images/service-engineering.webp`,
-    title: "Ingeniería y Asesoría",
-    description: "Diagnóstico técnico en campo para optimizar la selección y mantenimiento de sus neumáticos.",
-    features: ["Inspección y análisis de desgaste", "Selección por aplicación", "Soporte 24/7"],
-    cta: "Hablar con un Ingeniero"
-  }
+const tireLines = [
+  { icon: "tire", image: `${A}/images/service-tires.webp`, title: "PCR", subtitle: "Passenger Car Radial", description: "Neumáticos para vehículos livianos que requieren seguridad, desempeño y confiabilidad en cada recorrido.", features: ["Autos y SUV", "Uso urbano y carretera", "Asesoría para una elección adecuada"] },
+  { icon: "truck", image: `${A}/images/service-retread.webp`, title: "TBR", subtitle: "Truck & Bus Radial", description: "Soluciones para transporte pesado y flotas que buscan continuidad operativa y un rendimiento alineado a su ruta.", features: ["Camiones y buses", "Operaciones de carga", "Gestión para flotas"] },
+  { icon: "gear", image: `${A}/images/service-engineering.webp`, title: "OTR", subtitle: "Off-The-Road", description: "Neumáticos para maquinaria fuera de carretera y aplicaciones de alta exigencia en terreno.", features: ["Construcción y cantera", "Maquinaria especializada", "Soporte técnico en aplicación"] }
 ];
 ---
 
-<section class="w-full py-20 overflow-hidden" id="servicios" aria-label="Servicios">
+<section class="w-full py-20 overflow-hidden" id="servicios" aria-label="Líneas de negocio y reencauche">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-    <div class="reveal mb-16 text-center md:text-left">
-      <span class="text-primary font-bold tracking-widest text-sm uppercase mb-2 block">Líneas de Servicio</span>
-      <h2 class="text-foreground text-3xl md:text-4xl font-black leading-tight mb-6">
-        Soluciones Integrales para <span class="text-primary">Minería</span>
-      </h2>
+    <div class="reveal mb-14 text-center md:text-left">
+      <span class="text-primary font-bold tracking-widest text-sm uppercase mb-2 block">Nuestras soluciones</span>
+      <h2 class="text-foreground text-3xl md:text-4xl font-black leading-tight mb-6">Tres líneas de neumáticos para <span class="text-primary">su operación</span></h2>
       <div class="h-1.5 w-24 bg-primary rounded-full mb-6 md:mx-0 mx-auto"></div>
-      <p class="text-muted text-lg max-w-2xl md:mx-0 mx-auto">
-        Cubrimos cada etapa crítica de su operación con estándares internacionales.
-      </p>
+      <p class="text-muted text-lg max-w-3xl md:mx-0 mx-auto">Manejamos las líneas PCR, TBR y OTR para distintas necesidades de movilidad, transporte y trabajo fuera de carretera.</p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-      {services.map((service, i) => (
-        <div class={`reveal reveal-delay-${i + 1} group relative flex flex-col bg-surface rounded-2xl border border-border overflow-hidden transition-all duration-300 hover:shadow-2xl hover:shadow-primary/5 hover:-translate-y-2`}>
-          
-          <div class="relative h-48 overflow-hidden bg-background">
-            <img
-              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-              src={service.image}
-              alt={service.title}
-              width="600"
-              height="400"
-              loading="lazy"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-surface/80 to-transparent"></div>
-            <div class="absolute bottom-4 left-4 inline-flex size-12 items-center justify-center rounded-xl bg-primary/90 text-white shadow-lg">
-              <Icon name={service.icon} size={24} />
-            </div>
-          </div>
-
-          <div class="p-6 flex flex-col flex-grow">
-            <h3 class="text-xl font-black text-foreground mb-2">{service.title}</h3>
-            <p class="text-muted text-sm leading-relaxed mb-4">{service.description}</p>
-
-            <ul class="space-y-2 mb-6 flex-grow">
-              {service.features.map(feature => (
-                <li class="flex items-center gap-2 text-sm text-foreground">
-                  <span class="size-1.5 rounded-full bg-primary shrink-0"></span>
-                  {feature}
-                </li>
-              ))}
-            </ul>
-
-            <a
-              href={`https://wa.me/51930599112?text=${encodeURIComponent(`Hola Rumbomotriz, quiero información sobre: ${service.title}`)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="group/btn inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-primary text-white font-bold text-sm hover:bg-primary-dark transition-all shadow-lg"
-            >
-              {service.cta}
-              <Icon name="arrow-right" size={18} className="transition-transform duration-300 group-hover/btn:translate-x-1" />
-            </a>
-          </div>
-
-        </div>
+      {tireLines.map((line, i) => (
+        <article class={`reveal reveal-delay-${i + 1} group relative flex flex-col bg-surface rounded-2xl border border-border overflow-hidden transition-all duration-300 hover:shadow-2xl hover:shadow-primary/5 hover:-translate-y-2`}>
+          <div class="relative h-48 overflow-hidden bg-background"><img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src={line.image} alt={`Línea ${line.title} de Rumbomotriz`} width="600" height="400" loading="lazy" /><div class="absolute inset-0 bg-gradient-to-t from-surface/80 to-transparent"></div><div class="absolute bottom-4 left-4 inline-flex size-12 items-center justify-center rounded-xl bg-primary/90 text-white shadow-lg"><Icon name={line.icon} size={24} /></div></div>
+          <div class="p-6 flex flex-col flex-grow"><p class="text-primary text-xs font-bold tracking-widest uppercase mb-1">{line.subtitle}</p><h3 class="text-2xl font-black text-foreground mb-2">{line.title}</h3><p class="text-muted text-sm leading-relaxed mb-4">{line.description}</p><ul class="space-y-2 mb-6 flex-grow">{line.features.map(feature => <li class="flex items-center gap-2 text-sm text-foreground"><span class="size-1.5 rounded-full bg-primary shrink-0"></span>{feature}</li>)}</ul><a href={`https://wa.me/51930599112?text=${encodeURIComponent(`Hola Rumbomotriz, quiero información sobre la línea ${line.title}.`)}`} target="_blank" rel="noopener noreferrer" class="group/btn inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-primary text-white font-bold text-sm hover:bg-primary-dark transition-all shadow-lg">Consultar línea <Icon name="arrow-right" size={18} className="transition-transform duration-300 group-hover/btn:translate-x-1" /></a></div>
+        </article>
       ))}
     </div>
 
+    <article class="reveal mt-10 grid grid-cols-1 md:grid-cols-5 overflow-hidden rounded-2xl border border-border bg-surface shadow-lg">
+      <div class="md:col-span-2 min-h-56"><img src={`${A}/images/service-retread.webp`} alt="Servicio de reencauche de Rumbomotriz" class="w-full h-full object-cover" width="600" height="400" loading="lazy" /></div>
+      <div class="md:col-span-3 p-7 md:p-10 flex flex-col justify-center">
+        <span class="text-primary font-bold tracking-widest text-xs uppercase mb-2">Servicio especializado</span>
+        <h3 class="text-foreground text-2xl md:text-3xl font-black mb-3">Reencauche</h3>
+        <p class="text-muted leading-relaxed max-w-2xl">Complementamos nuestras líneas de neumáticos con un servicio de reencauche que busca extender la vida útil de sus activos y acompañar la eficiencia de su operación.</p>
+        <a href="https://wa.me/51930599112?text=Hola%20Rumbomotriz%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20servicio%20de%20reencauche." target="_blank" rel="noopener noreferrer" class="inline-flex w-fit mt-6 items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-white hover:bg-primary-dark transition-all">Consultar reencauche <Icon name="arrow-right" size={18} /></a>
+      </div>
+    </article>
   </div>
 </section>

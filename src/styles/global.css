@@ -57,6 +57,12 @@
   --muted: #a0a0a0;
 }
 
+/* Modo oscuro: los fondos rojos con texto blanco usan un rojo más profundo
+   (#d32f2f → contraste 5:1); el rojo claro queda para textos sobre fondo oscuro. */
+.dark .bg-primary {
+  --color-primary: #d32f2f;
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
 }

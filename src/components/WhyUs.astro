@@ -22,11 +22,11 @@ import Icon from "./Icon.astro";
         <img
           class="w-full h-full object-cover"
           alt="Operación minera con maquinaria pesada"
-          src={(import.meta.env.PUBLIC_ASSETS_URL || '') + "/images/why-us.webp"}
-          srcset={`${import.meta.env.PUBLIC_ASSETS_URL || ''}/images/why-us.webp 1000w`}
-          sizes="(max-width: 768px) 100vw, 50vw"
+          src={(import.meta.env.PUBLIC_ASSETS_URL || '') + "/images/why-us-1000.webp"}
+          srcset={`${import.meta.env.PUBLIC_ASSETS_URL || ''}/images/why-us-600.webp 600w, ${import.meta.env.PUBLIC_ASSETS_URL || ''}/images/why-us-1000.webp 1000w`}
+          sizes="(max-width: 1024px) 100vw, 600px"
           width="1000"
-          height="560"
+          height="571"
           loading="lazy"
           decoding="async"
         />

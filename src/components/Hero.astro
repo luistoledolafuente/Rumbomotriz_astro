@@ -2,23 +2,22 @@
 import Icon from "./Icon.astro";
 import { ubigeo, departamentos } from "../data/ubigeo";
 const A = import.meta.env.PUBLIC_ASSETS_URL || '';
-const heroVideo = `${A}/videos/rumbomotriz-hero-operacion.mp4?v=20261115`;
-const heroSm = `${A}/images/hero-sm.webp`;
-const heroMd = `${A}/images/hero-md.webp`;
+// Videos y póster optimizados (R2, caché 1 año). Al reemplazar un archivo, usar un nombre nuevo.
+const heroVideoSm = `${A}/videos/hero-operacion-480.mp4`;
+const heroVideoLg = `${A}/videos/hero-operacion-720.mp4`;
+const heroPoster = `${A}/images/hero-poster-960.webp`;
+const heroPosterSrcset = `${A}/images/hero-poster-640.webp 640w, ${A}/images/hero-poster-960.webp 960w, ${A}/images/hero-poster-1280.webp 1280w`;
 const catalogPhone = "51986903150";
 ---
 
 <section class="w-full py-20" id="inicio" aria-label="Presentación de Rumbomotriz">
   <div class="relative w-full min-h-[72vh] flex items-center justify-center p-6 md:p-8 text-center overflow-hidden shadow-2xl bg-black">
-    <picture class="absolute inset-0 z-0" aria-hidden="true">
-      <source media="(min-width: 768px)" srcset={heroMd} />
-      <img src={heroSm} alt="" width="800" height="533" class="w-full h-full object-cover" fetchpriority="high" decoding="sync" />
-    </picture>
-    <video id="hero-video" class="absolute inset-0 w-full h-full object-cover z-0 transition-opacity duration-500" muted loop playsinline preload="none" data-src={heroVideo} aria-hidden="true"></video>
+    <img src={heroPoster} srcset={heroPosterSrcset} sizes="100vw" alt="" aria-hidden="true" width="1280" height="720" class="absolute inset-0 z-0 w-full h-full object-cover" fetchpriority="high" decoding="async" />
+    <video id="hero-video" class="absolute inset-0 w-full h-full object-cover z-0 transition-opacity duration-500" muted loop playsinline preload="none" data-src-sm={heroVideoSm} data-src-lg={heroVideoLg} aria-hidden="true"></video>
     <div class="absolute inset-0 bg-gradient-to-b from-black/75 via-black/55 to-black/80 z-10"></div>
     <div id="hero-intro" class="relative z-20 flex flex-col gap-6 max-w-5xl items-center">
-      <h1 class="capitalize text-white text-[clamp(1.125rem,4.6vw,3.25rem)] font-black leading-tight tracking-tight drop-shadow-lg">Soluciones integrales en<br /><span class="text-primary whitespace-nowrap">neumáticos de alto rendimiento</span></h1>
-      <p class="text-gray-200 text-lg md:text-2xl leading-relaxed drop-shadow-md max-w-2xl mx-auto">Somos tu socio estratégico para que tu operación no se detenga.</p>
+      <h1 class="capitalize text-white text-[2rem] sm:text-[2.25rem] md:text-[2.75rem] lg:text-[3.5rem] font-black leading-[1.1] tracking-tight text-balance drop-shadow-lg">Soluciones integrales en<br /><span class="text-primary sm:whitespace-nowrap">neumáticos de alto rendimiento</span></h1>
+      <p class="text-gray-200 text-base sm:text-lg md:text-xl leading-relaxed text-balance drop-shadow-md max-w-2xl mx-auto">Somos tu socio estratégico para que tu operación no se detenga.</p>
       <div class="flex flex-wrap gap-4 justify-center pt-2">
         <a href="#sobre-nosotros" class="flex h-12 px-7 rounded-xl items-center justify-center bg-primary text-white font-bold hover:bg-primary-dark transition-all hover:scale-105 shadow-lg gap-2 active:scale-[0.97]">Quiénes somos <Icon name="arrow-right" size={20} /></a>
         <button id="open-catalog" type="button" class="flex h-12 px-7 rounded-xl items-center justify-center bg-white/10 backdrop-blur-sm text-white font-bold border border-white/40 hover:bg-white/20 transition-all hover:scale-105 shadow-lg gap-2 active:scale-[0.97]">Acceso al catálogo <Icon name="arrow-right" size={20} /></button>
@@ -28,8 +27,8 @@ const catalogPhone = "51986903150";
       <div class="rounded-2xl border border-border bg-surface p-6 md:p-8 shadow-2xl">
         <div class="flex items-start justify-between gap-4 mb-6">
           <div>
-            <img src="https://cdn.rumbomotriz.com/images/modo.claro.png?v=20261115" alt="Rumbomotriz" width="731" height="189" class="block dark:hidden h-7 w-auto mb-3" decoding="async" />
-            <img src="https://cdn.rumbomotriz.com/images/modo-oscuro.png?v=20261115" alt="" width="588" height="153" class="hidden dark:block h-7 w-auto mb-3" decoding="async" />
+            <img src="https://cdn.rumbomotriz.com/images/logo-claro-400.webp" alt="Rumbomotriz" width="400" height="103" class="block dark:hidden h-7 w-auto mb-3" decoding="async" />
+            <img src="https://cdn.rumbomotriz.com/images/logo-oscuro-400.webp" alt="" width="400" height="104" class="hidden dark:block h-7 w-auto mb-3" decoding="async" />
             <h2 class="text-foreground text-2xl md:text-3xl font-black leading-tight">Acceso exclusivo al <span class="text-primary">catálogo</span></h2>
             <div class="h-1.5 w-16 bg-primary rounded-full my-3"></div>
             <p class="text-muted text-sm">Complete sus datos para recibir el catálogo según su perfil operativo.</p>
@@ -90,13 +89,17 @@ const catalogPhone = "51986903150";
   const heroVideoElement = document.getElementById('hero-video');
   const revealVideo = () => heroVideoElement?.classList.add('is-ready');
   const shouldReduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const shouldSaveData = Boolean(Reflect.get(navigator, 'connection')?.saveData);
+  const connection = Reflect.get(navigator, 'connection');
+  const shouldSaveData = Boolean(connection?.saveData) || /(^|-)2g$/.test(connection?.effectiveType || '');
 
   function loadHeroVideo() {
-    if (!heroVideoElement || !heroVideoElement.dataset.src || shouldReduceMotion || shouldSaveData) return;
+    if (!heroVideoElement || shouldReduceMotion || shouldSaveData) return;
+    // Celular: 480p (~190 KB) · Escritorio: 720p (~640 KB)
+    const src = window.matchMedia('(min-width: 768px)').matches ? heroVideoElement.dataset.srcLg : heroVideoElement.dataset.srcSm;
+    if (!src) return;
 
     const source = document.createElement('source');
-    source.src = heroVideoElement.dataset.src;
+    source.src = src;
     source.type = 'video/mp4';
     heroVideoElement.append(source);
     heroVideoElement.addEventListener('loadeddata', revealVideo, { once: true });

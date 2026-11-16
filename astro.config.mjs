@@ -8,6 +8,10 @@ import sitemap from '@astrojs/sitemap';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://rumbomotriz.com',
+  // Landing de una sola página: incrustar el CSS evita una petición que bloquea el render.
+  build: {
+    inlineStylesheets: 'always',
+  },
   vite: {
     plugins: [tailwindcss()],
     build: {

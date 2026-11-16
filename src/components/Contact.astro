@@ -1,6 +1,8 @@
 ---
 import Icon from "./Icon.astro";
-const formAction = "https://formspree.io/f/xanrveyk";
+import { departamentos } from "../data/ubigeo";
+// FormSubmit (gratis, sin cuenta): envía cada mensaje a este correo.
+const formAction = "https://formsubmit.co/ajax/ventas@rumbomotriz.com";
 ---
 
 <section class="w-full py-20 section-gradient" id="contacto" aria-label="Contacto">
@@ -20,13 +22,13 @@ const formAction = "https://formspree.io/f/xanrveyk";
     <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
       
       <div class="reveal lg:col-span-2 flex flex-col gap-4">
-        <a href="https://wa.me/51930599112" target="_blank" class="flex items-center gap-4 p-5 rounded-xl bg-surface border border-border text-foreground hover:text-primary hover:border-primary/50 transition-all group">
+        <a href="https://wa.me/51986903150" target="_blank" class="flex items-center gap-4 p-5 rounded-xl bg-surface border border-border text-foreground hover:text-primary hover:border-primary/50 transition-all group">
           <div class="size-12 rounded-xl bg-[#25D366]/10 flex items-center justify-center shrink-0">
             <svg viewBox="0 0 32 32" class="w-6 h-6 fill-[#25D366]"><path d="M16 0C7.163 0 0 7.163 0 16c0 2.837.742 5.49 2.037 7.788L0 32l8.414-2.188A15.93 15.93 0 0016 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.091c-2.495 0-4.936-.67-7.057-1.94l-.505-.297-4.99 1.297 1.33-4.858-.325-.52A13.03 13.03 0 012.91 16C2.91 8.798 8.798 2.91 16 2.91S29.09 8.798 29.09 16 23.202 29.09 16 29.09zm7.457-9.66c-.407-.203-2.406-1.186-2.777-1.32-.37-.136-.64-.203-.91.203-.27.407-1.05 1.32-1.286 1.59-.237.27-.474.304-.88.101-.407-.203-1.717-.634-3.268-2.023-1.206-1.078-2.02-2.41-2.257-2.817-.237-.407-.025-.627.178-.83.182-.182.407-.474.61-.711.203-.237.27-.407.407-.678.136-.27.068-.508-.034-.711-.102-.203-.91-2.202-1.247-3.014-.337-.813-.678-.703-.91-.711h-.779c-.27 0-.711.101-1.084.508-.372.407-1.422 1.389-1.422 3.387s1.456 3.928 1.659 4.198c.203.27 2.86 4.37 6.92 6.126.967.417 1.722.666 2.31.83.973.31 1.86.267 2.56.162.78-.117 2.406-.983 2.746-1.93.34-.948.34-1.76.237-1.93-.101-.17-.372-.27-.779-.474z"/></svg>
           </div>
           <div>
             <p class="font-bold text-sm">WhatsApp</p>
-            <p class="text-muted text-xs">+51 930 599 112</p>
+            <p class="text-muted text-xs">+51 986 903 150</p>
           </div>
         </a>
         <a href="mailto:ventas@rumbomotriz.com" class="flex items-center gap-4 p-5 rounded-xl bg-surface border border-border text-foreground hover:text-primary hover:border-primary/50 transition-all group">
@@ -62,35 +64,72 @@ const formAction = "https://formspree.io/f/xanrveyk";
         <form 
           id="contact-form"
           action={formAction} 
-          method="POST" 
+          method="POST"
           class="flex flex-col gap-4 bg-surface rounded-2xl p-6 md:p-8 border border-border shadow-xl"
         >
+          <input type="hidden" name="_subject" value="Nueva cotización – Web Rumbomotriz" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label for="name" class="block text-sm font-medium text-foreground mb-1">Nombre Completo</label>
-              <input 
-                id="name" name="name" required type="text"
-                class="w-full h-12 px-4 bg-background border border-border rounded-xl text-foreground focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" 
-                placeholder="Juan Pérez"
+              <label for="documento" class="block text-sm font-medium text-foreground mb-1">DNI / RUC</label>
+              <input
+                id="documento" name="documento" required inputmode="numeric" autocomplete="off"
+                pattern="[0-9]{8}|[0-9]{11}" title="DNI de 8 dígitos o RUC de 11 dígitos"
+                class="w-full h-12 px-4 bg-background border border-border rounded-xl text-foreground focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all"
+                placeholder="12345678 / 20123456789"
               />
             </div>
             <div>
-              <label for="email" class="block text-sm font-medium text-foreground mb-1">Email</label>
-              <input 
-                id="email" name="email" required type="email"
-                class="w-full h-12 px-4 bg-background border border-border rounded-xl text-foreground focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" 
-                placeholder="correo@ejemplo.com"
+              <label for="name" class="block text-sm font-medium text-foreground mb-1">Nombre Completo / Razón Social</label>
+              <input
+                id="name" name="name" required type="text"
+                class="w-full h-12 px-4 bg-background border border-border rounded-xl text-foreground focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all"
+                placeholder="Juan Pérez / Empresa S.A.C."
               />
             </div>
           </div>
 
-          <div>
-            <label for="phone" class="block text-sm font-medium text-foreground mb-1">Teléfono</label>
-            <input 
-              id="phone" name="phone" type="tel"
-              class="w-full h-12 px-4 bg-background border border-border rounded-xl text-foreground focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" 
-              placeholder="+51 999 999 999"
-            />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="email" class="block text-sm font-medium text-foreground mb-1">Email</label>
+              <input
+                id="email" name="email" required type="email"
+                class="w-full h-12 px-4 bg-background border border-border rounded-xl text-foreground focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all"
+                placeholder="correo@ejemplo.com"
+              />
+            </div>
+            <div>
+              <label for="phone" class="block text-sm font-medium text-foreground mb-1">Teléfono</label>
+              <input
+                id="phone" name="phone" type="tel"
+                class="w-full h-12 px-4 bg-background border border-border rounded-xl text-foreground focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all"
+                placeholder="+51 999 999 999"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="departamento" class="block text-sm font-medium text-foreground mb-1">Departamento</label>
+              <select
+                id="departamento" name="departamento" required
+                class="w-full h-12 px-4 bg-background border border-border rounded-xl text-foreground focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all"
+              >
+                <option value="" disabled selected>Seleccione departamento</option>
+                {departamentos.map((dep) => <option value={dep}>{dep}</option>)}
+              </select>
+            </div>
+            <div>
+              <label for="provincia" class="block text-sm font-medium text-foreground mb-1">Provincia</label>
+              <select
+                id="provincia" name="provincia" required disabled
+                class="w-full h-12 px-4 bg-background border border-border rounded-xl text-foreground focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                <option value="" disabled selected>Seleccione provincia</option>
+              </select>
+            </div>
           </div>
 
           <div>
@@ -101,8 +140,13 @@ const formAction = "https://formspree.io/f/xanrveyk";
               placeholder="Describa su requerimiento..."
             ></textarea>
           </div>
-          
-          <button 
+
+          <label class="flex items-start gap-3 text-xs leading-relaxed text-muted cursor-pointer">
+            <input name="consentimiento" required type="checkbox" value="Sí" class="mt-0.5 size-4 shrink-0 accent-[var(--primary)]" />
+            <span>Autorizo a Rumbomotriz el tratamiento de mis datos para atender mi solicitud de cotización y contacto comercial.</span>
+          </label>
+
+          <button
             id="submit-btn" type="submit"
             class="cursor-pointer rounded-xl h-12 px-6 bg-primary text-white text-base font-bold hover:bg-primary-dark transition-all shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 active:scale-[0.97]"
           >
@@ -119,19 +163,34 @@ const formAction = "https://formspree.io/f/xanrveyk";
 </section>
 
 <script>
-  const form = document.getElementById('contact-form');
-  const status = document.getElementById('form-status');
-  const btn = document.getElementById('submit-btn');
-  const btnText = document.getElementById('btn-text');
-  const btnIcon = document.getElementById('btn-icon');
-  const btnLoading = document.getElementById('btn-loading');
+  import { ubigeo } from '../data/ubigeo';
+
+  const depSelect = document.querySelector<HTMLSelectElement>('#departamento');
+  const provSelect = document.querySelector<HTMLSelectElement>('#provincia');
+
+  function fillProvincias(dep: string) {
+    if (!provSelect) return;
+    const provincias = ubigeo[dep] ?? [];
+    provSelect.innerHTML = '<option value="" disabled selected>Seleccione provincia</option>';
+    provincias.forEach((prov) => provSelect.add(new Option(prov, prov)));
+    provSelect.disabled = provincias.length === 0;
+  }
+
+  depSelect?.addEventListener('change', () => fillProvincias(depSelect.value));
+
+  const form = document.querySelector<HTMLFormElement>('#contact-form');
+  const status = document.querySelector<HTMLDivElement>('#form-status');
+  const btn = document.querySelector<HTMLButtonElement>('#submit-btn');
+  const btnText = document.querySelector<HTMLSpanElement>('#btn-text');
+  const btnIcon = document.querySelector<HTMLSpanElement>('#btn-icon');
+  const btnLoading = document.querySelector<HTMLSpanElement>('#btn-loading');
 
   if (form) {
     form.addEventListener('submit', async function(e) {
       e.preventDefault();
       const formData = new FormData(form);
 
-      if (btn) {
+      if (btn && btnText && btnIcon && btnLoading) {
         btn.setAttribute('disabled', 'true');
         btnText.classList.add('hidden');
         btnIcon.classList.add('hidden');
@@ -140,14 +199,17 @@ const formAction = "https://formspree.io/f/xanrveyk";
       if (status) status.classList.add('hidden');
 
       try {
-        const response = await fetch(form.getAttribute('action'), {
-          method: form.getAttribute('method'),
+        const response = await fetch(form.action, {
+          method: form.method,
           body: formData,
           headers: { 'Accept': 'application/json' }
         });
 
-        if (response.ok) {
+        const data: { success?: string | boolean; message?: string } = await response.json().catch(() => ({}));
+
+        if (response.ok && String(data.success) === 'true') {
           form.reset();
+          fillProvincias('');
           if (status) {
             status.innerHTML = '✓ ¡Mensaje enviado con éxito!';
             status.classList.remove('hidden', 'text-red-600', 'bg-red-50', 'dark:bg-red-950', 'dark:text-red-400');
@@ -155,8 +217,7 @@ const formAction = "https://formspree.io/f/xanrveyk";
           }
         } else {
           if (status) {
-            const data = await response.json();
-            status.innerHTML = data.errors ? data.errors.map(e => e.message).join(', ') : 'Error al enviar.';
+            status.textContent = data.message || 'Error al enviar. Intente nuevamente o escríbanos por WhatsApp.';
             status.classList.remove('hidden', 'text-green-600', 'bg-green-50', 'dark:bg-green-950', 'dark:text-green-400');
             status.classList.add('text-red-600', 'bg-red-50', 'dark:bg-red-950', 'dark:text-red-400');
           }
@@ -168,7 +229,7 @@ const formAction = "https://formspree.io/f/xanrveyk";
           status.classList.add('text-red-600', 'bg-red-50', 'dark:bg-red-950', 'dark:text-red-400');
         }
       } finally {
-        if (btn) {
+        if (btn && btnText && btnIcon && btnLoading) {
           btn.removeAttribute('disabled');
           btnText.classList.remove('hidden');
           btnIcon.classList.remove('hidden');

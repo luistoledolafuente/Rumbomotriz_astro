@@ -60,7 +60,6 @@ const {
   <!-- Favicons & Manifest -->
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" href="/favicon.png" sizes="539x538" type="image/png" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/favicon.png" />
   <link rel="manifest" href="/site.webmanifest" />
 
@@ -73,7 +72,7 @@ const {
       "image": "https://cdn.rumbomotriz.com/images/hero-background.webp",
       "@id": "https://rumbomotriz.com/#organization",
       "url": "https://rumbomotriz.com",
-      "telephone": "+51930599112",
+      "telephone": "+51986903150",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "Av. Principal Minería",
@@ -139,7 +138,7 @@ const {
 
   setTimeout(() => {
     const key = 'theme-preference';
-    function apply(t) {
+    function apply(t: 'light' | 'dark') {
       document.documentElement.classList.toggle('dark', t === 'dark');
     }
     document.querySelectorAll('.theme-toggle-btn').forEach(btn => {
